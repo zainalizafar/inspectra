@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspectra — Your Website Audit</title>
+<meta name="description" content="Inspectra audits any website in seconds: speed, mobile, SEO and design scores with clear fixes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='27' cy='27' r='17' fill='none' stroke='%230b5d54' stroke-width='7'/%3E%3Cline x1='40' y1='40' x2='56' y2='56' stroke='%23c49a3a' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div id="announcement" class="announcement" hidden></div>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <button id="logo" class="logo" type="button" aria-label="Inspectra home">
+      <span class="logo-mark" aria-hidden="true"></span>
+      <span id="brandName" class="logo-text">Inspectra</span>
+    </button>
+    <span class="badge">Your Website Audit</span>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ================= Public panel ================= -->
+  <section id="publicView">
+    <div class="hero">
+      <p class="eyebrow">Speed · Mobile · SEO · Design &amp; Trust</p>
+      <h1 id="heroTitle">The verdict on your website, in seconds.</h1>
+      <p class="hero-sub">Paste any website address. Inspectra checks it live and returns a score,
+        the problems it found, and exactly how to fix each one.</p>
+      <form id="auditForm" class="audit-form">
+        <input id="urlInput" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+               placeholder="yourwebsite.com" aria-label="Website address">
+        <button id="auditButton" type="submit">Audit my website</button>
+      </form>
+      <p id="auditError" class="error" role="alert" hidden></p>
+      <p class="hero-note">Speed is measured from server response time, page weight and asset counts — not Google Lighthouse.</p>
+    </div>
+
+    <section id="reportSection" class="card report" hidden>
+      <div class="report-head">
+        <div class="score-ring" aria-label="Overall score">
+          <svg viewBox="0 0 120 120">
+            <circle class="ring-track" cx="60" cy="60" r="52"></circle>
+            <circle id="ringValue" class="ring-value" cx="60" cy="60" r="52"></circle>
+          </svg>
+          <div class="score-center">
+            <span id="overallScore">–</span>
+            <small id="overallGrade">Grade –</small>
+          </div>
+        </div>
+        <div class="report-summary">
+          <h2 id="reportTitle"></h2>
+          <p id="reportUrl" class="muted"></p>
+          <p id="reportDelta" class="delta" hidden></p>
+          <p id="verdict" class="verdict"></p>
+          <p id="verdictDetail" class="muted"></p>
+          <p id="measuredNote" class="muted small"></p>
+          <div class="report-actions">
+            <button id="copyReport" type="button" class="btn-ghost">Copy report</button>
+            <button id="downloadReport" type="button" class="btn-ghost">Download report</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="categoryBars" class="category-bars"></div>
+
+      <h3>Priority fixes</h3>
+      <ol id="fixList" class="fix-list"></ol>
+
+      <h3>Every check</h3>
+      <div id="checkGroups"></div>
+
+      <div class="lead-box">
+        <h3>Want these fixes done for you?</h3>
+        <p class="muted">Leave your name and email and Zain will get back to you about fixing this website.</p>
+        <form id="leadForm" class="lead-form">
+          <input id="leadName" type="text" placeholder="Your name" autocomplete="name" required>
+          <input id="leadEmail" type="email" placeholder="Your email" autocomplete="email" required>
+          <button type="submit">Request fixes</button>
+        </form>
+        <p id="leadMessage" class="lead-message" role="status"></p>
+      </div>
+    </section>
+
+    <section class="card history">
+      <h2>Your Recent Audits</h2>
+      <p class="muted small">Only you can see this list — it belongs to this browser, and new visitors start with an empty history.</p>
+      <div id="historyList"></div>
+      <p id="historyEmpty" class="muted">No audits yet. Run your first audit above and it will appear here.</p>
+    </section>
+  </section>
+
+  <!-- ================= Secret admin ================= -->
+  <section id="adminView" hidden>
+    <div id="adminGate" class="card admin-gate">
+      <h2 id="gateTitle">Admin login</h2>
+      <p id="gateText" class="muted">Enter your admin password to continue.</p>
+      <form id="gateForm">
+        <input id="gatePassword" type="password" placeholder="Admin password" autocomplete="current-password" required>
+        <input id="gatePasswordConfirm" type="password" placeholder="Repeat password" autocomplete="new-password" hidden>
+        <input id="gateSetupToken" type="password" placeholder="Setup token (only if one was configured)" autocomplete="off" hidden>
+        <button id="gateButton" type="submit">Open admin panel</button>
+      </form>
+      <p id="gateError" class="error" role="alert" hidden></p>
+      <button id="gateBack" type="button" class="link-button">Back to website</button>
+    </div>
+
+    <div id="adminPanel" hidden>
+      <div class="admin-head">
+        <h2>Admin panel</h2>
+        <div>
+          <button id="adminBack" type="button" class="btn-ghost">View website</button>
+          <button id="adminLogout" type="button" class="btn-ghost">Log out</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="card stat"><span id="statAudits">0</span><small>Total audits</small></div>
+        <div class="card stat"><span id="statLeads">0</span><small>Total leads</small></div>
+      </div>
+
+      <section class="card">
+        <h3>Site settings</h3>
+        <form id="settingsForm" class="settings-form">
+          <label>Tool name <input id="setName" type="text" maxlength="60"></label>
+          <label>Tagline <input id="setTagline" type="text" maxlength="140"></label>
+          <label class="check-row"><input id="setAnnouncementOn" type="checkbox"> Show announcement banner</label>
+          <label>Announcement text <input id="setAnnouncementText" type="text" maxlength="240"></label>
+          <fieldset>
+            <legend>Scoring weights &amp; categories</legend>
+            <div id="weightRows"></div>
+          </fieldset>
+          <button type="submit">Save settings</button>
+          <p id="settingsMessage" class="lead-message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <h3>All audits</h3>
+        <div id="adminAudits"></div>
+      </section>
+
+      <section class="card">
+        <h3>Leads</h3>
+        <div id="adminLeads"></div>
+      </section>
+
+      <section class="card">
+        <h3>Change admin password</h3>
+        <form id="passwordForm" class="settings-form">
+          <label>Current password <input id="currentPassword" type="password" autocomplete="current-password" required></label>
+          <label>New password <input id="newPassword" type="password" autocomplete="new-password" required></label>
+          <button type="submit">Change password</button>
+          <p id="passwordMessage" class="lead-message" role="status"></p>
+        </form>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 Inspectra. All rights reserved. Built by Zain Ali Zafar.</p>
+  </div>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
