@@ -1,0 +1,20 @@
+# Inspectra on Render (free web service)
+# In Render: New -> Blueprint -> pick the inspectra GitHub repo.
+# Render generates both secrets itself; they never live in Git.
+# After deploy, open the service's Environment tab in Render to read
+# ADMIN_SETUP_TOKEN - you need it once to set your admin password.
+services:
+  - type: web
+    name: inspectra
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_SETUP_TOKEN
+        generateValue: true
